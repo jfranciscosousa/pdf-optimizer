@@ -159,6 +159,7 @@ try {
   console.log("Valid PDF after failure: recovered");
 
   browser("click", button("Language"));
+  browser("wait", "--text", "Português");
   const languageTree = snapshot();
   const portuguese = Object.entries(languageTree.refs).find(([, value]) =>
     /Portugu/.test(value.name),
