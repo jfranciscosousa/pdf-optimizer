@@ -92,7 +92,7 @@ pnpm build
 pnpm exec node scripts/create-ghostscript-fixtures.mjs /tmp/pdf-optimizer-fixtures
 
 # Start only the local Workers runtime for browser checks.
-pnpm exec wrangler dev --local --config dist/server/wrangler.json --port 8791
+pnpm exec vite preview --host 127.0.0.1 --port 8791
 ```
 
 With a preinstalled `agent-browser` and local Chromium, run the repeatable browser
