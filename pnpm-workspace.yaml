@@ -9,5 +9,6 @@ onlyBuiltDependencies:
 autoInstallPeers: false
 minimumReleaseAge: 7200
 allowBuilds:
+  esbuild: true
   sharp: true
   workerd: true

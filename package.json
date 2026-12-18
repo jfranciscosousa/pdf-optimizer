@@ -8,6 +8,7 @@
     "test": "node --test tests/*.test.mjs",
     "test:browser": "node scripts/test-ghostscript-browser.mjs",
     "preview": "vite preview",
+    "preview:deploy": "pnpm build && node scripts/prepare-worker-preview.mjs && wrangler preview --config .cloudflare/output/v1/workers/default/wrangler.json --ignore-base-config",
     "deploy": "cf deploy",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
@@ -51,7 +52,8 @@
     "tw-animate-css": "^1.4.0",
     "typescript": "^7.0.2",
     "typescript-language-server": "^6.1.0",
-    "vite": "^8.4.2"
+    "vite": "^8.4.2",
+    "wrangler": "^4.173.1"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [
