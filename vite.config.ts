@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import { ghostscriptAssets } from "./scripts/ghostscript-assets.ts";
 
-export default defineConfig(({ command }) => ({
+export default defineConfig(({ command, isPreview }) => ({
   resolve: { tsconfigPaths: true },
   worker: {
     format: "es",
@@ -15,7 +15,8 @@ export default defineConfig(({ command }) => ({
   },
   plugins: [
     ghostscriptAssets(),
-    command === "build" && cloudflare({ viteEnvironment: { name: "ssr" } }),
+    (command === "build" || isPreview) &&
+      cloudflare({ viteEnvironment: { name: "ssr" } }),
     tanstackStart(),
     viteReact({
       exclude: [/src\/worker\//],
