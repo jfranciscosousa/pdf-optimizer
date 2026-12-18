@@ -6,9 +6,16 @@
 - Set `compatibilityDate` in `cloudflare.config.ts` to a date that the installed Workerd supports.
 - GitHub Actions runs the `build` job on pull requests and pushes to `master`. It checks frozen install, unit tests, formatting, lint, build and typecheck. It does not run browser tests or deploy the Worker.
 - Cloudflare Workers Builds runs separately. The [previous maintenance PR build](https://dash.cloudflare.com/cb7a224f7b0d7d9e98e448535ec0e74a/workers/services/view/pdf-optimizer/production/builds/f3c8c0dc-5f01-4706-b6a2-db53730b168e) published a branch preview. A merge to `master` is expected to trigger the production rollout. The Worker has no database bindings or migrations.
-- `pnpm build` writes Worker types to `.cloudflare/types`. Run `pnpm exec cf deploy --dry-run --no-provision` to check the deploy output without releasing it. Deploy only through Workers Builds.
+- `pnpm build` writes Worker types to `.cloudflare/types`. Run `pnpm exec cf deploy --dry-run --no-provision` to check the deploy output without releasing it. Deploy to production only through Workers Builds.
 - Test the Cloudflare preview before merging. For the repeatable local browser test, use `pnpm run test:browser <loopback URL>` against the built app. Start `pnpm exec vite preview --host 127.0.0.1 --port <port>` on an unused loopback port with a fresh persistence directory. See [Ghostscript maintenance](docs/ghostscript.md) for browser prerequisites.
 - Builds can rewrite the tracked route tree. Restore the generated formatting diff after the build and before checking formatting or committing.
+
+## Worker Previews
+
+- Run `pnpm run preview:deploy --name <name>` to build and deploy a test Preview. Delete it with `pnpm exec wrangler preview delete --worker-name pdf-optimizer --name <name> --skip-confirmation`.
+- The Cloudflare Vite plugin writes `cf` build output. Bare `npx wrangler preview` rejects that output. The script generates a Wrangler config beside the built Worker and passes it with `--config`. It does not change the production deploy path.
+- The Worker serves bundled static assets. It has no resource bindings. The generated `previews` block is empty, and the script ignores the dashboard's Preview base config.
+- In [Workers Builds settings](https://dash.cloudflare.com/cb7a224f7b0d7d9e98e448535ec0e74a/workers/services/view/pdf-optimizer/production/settings), enable Preview Builds and set the Preview command to `pnpm run preview:deploy`. Leave the production deploy command unchanged.
 
 ## Temporary state
 
