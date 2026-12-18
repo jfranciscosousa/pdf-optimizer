@@ -2,15 +2,12 @@ packages:
   - .
 
 onlyBuiltDependencies:
-  - "@parcel/watcher"
   - "@tailwindcss/oxide"
-  - esbuild
   - sharp
   - workerd
 
 autoInstallPeers: false
 minimumReleaseAge: 7200
 allowBuilds:
-  esbuild: true
   sharp: true
   workerd: true
