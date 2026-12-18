@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
 import { useLocale } from "~/hooks/use-locale";
 
 export function ErrorComponent({ error, reset }: ErrorComponentProps) {
-  const { t } = useLocale();
+  const { language, t } = useLocale();
 
   const handleTryAgain = () => {
     if (reset) {
@@ -50,7 +50,7 @@ export function ErrorComponent({ error, reset }: ErrorComponentProps) {
                 </Button>
 
                 <Button
-                  render={<Link to="/" />}
+                  render={<Link to="/$locale" params={{ locale: language }} />}
                   nativeButton={false}
                   variant="outline"
                   className="h-12 w-full text-lg"
