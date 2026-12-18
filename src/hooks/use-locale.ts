@@ -1,8 +1,11 @@
+import { useRouterState } from "@tanstack/react-router";
 import { locales, type Locale } from "~/lib/locales";
-import { Route } from "~/routes/__root";
+import { localeFromPathname } from "~/lib/preferences";
 
 export function useLocale() {
-  const language = (Route.useLoaderData()?.language ?? "en") as Locale;
+  const language: Locale = useRouterState({
+    select: (state) => localeFromPathname(state.location.pathname),
+  });
   const t = locales[language] || locales.en;
 
   return {

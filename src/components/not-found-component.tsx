@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
 import { useLocale } from "~/hooks/use-locale";
 
 export function NotFoundComponent() {
-  const { t } = useLocale();
+  const { language, t } = useLocale();
 
   return (
     <div className="min-h-screen">
@@ -26,7 +26,7 @@ export function NotFoundComponent() {
 
               <div className="space-y-4">
                 <Button
-                  render={<Link to="/" />}
+                  render={<Link to="/$locale" params={{ locale: language }} />}
                   nativeButton={false}
                   className="h-12 w-full text-lg"
                 >

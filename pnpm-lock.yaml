@@ -203,9 +203,6 @@ importers:
       '@wasm-zoo/ghostscript':
         specifier: 0.7.2
         version: 0.7.2
-      accept-language:
-        specifier: ^3.0.20
-        version: 3.0.20
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -1457,9 +1454,6 @@ packages:
   '@wasm-zoo/ghostscript@0.7.2':
     resolution: {integrity: sha512-hdrEwyyYoyRbJya/sXvPpziIDRg1kuuAHPdlNg1S/bYpWVckiD1MzWqS2Lka86Yh5xSezl+gm/RfFKP3foNXYw==}
 
-  accept-language@3.0.20:
-    resolution: {integrity: sha512-xklPzRma4aoDEPk0ZfMjeuxB2FP4JBYlAR25OFUqCoOYDjYo6wGwAs49SnTN/MoB5VpnNX9tENfZ+vEIFmHQMQ==}
-
   ansis@4.5.0:
     resolution: {integrity: sha512-KwIVkfFfJSSzBmZhDGuTmkhWqTdyB5oNVzzznBJbBZ5bZtHiqSrcugRF0RKJKT4Ss3d7ZrcjnlFVDlQNmtWfWw==}
     engines: {node: '>=14'}
@@ -1478,10 +1472,6 @@ packages:
     resolution: {integrity: sha512-PLpJYAY52EQ4M5wQLvf3P4xUN5YkMKgvSj4blxNwUphH7AqgHzXSscLg1xGVHJp0Q7bWAONvTQ8NjUo3R5ERIw==}
     engines: {node: '>=6.0.0'}
     hasBin: true
-
-  bcp47@1.1.2:
-    resolution: {integrity: sha512-JnkkL4GUpOvvanH9AZPX38CxhiLsXMBicBY2IAtqiVN8YulGDQybUydWA4W6yAMtw6iShtw+8HEF6cfrTHU+UQ==}
-    engines: {node: '>=0.10'}
 
   browserslist@4.29.6:
     resolution: {integrity: sha512-CmVVIQ3RVc5HxYEc9X84GvxK/C8C1wH8TlKAiO7uTxF8PDwt7r8t9Qk3J9NkMOVzX5O/HbLv3yzxZg9HPrnI9w==}
@@ -3049,10 +3039,6 @@ snapshots:
 
   '@wasm-zoo/ghostscript@0.7.2': {}
 
-  accept-language@3.0.20:
-    dependencies:
-      bcp47: 1.1.2
-
   ansis@4.5.0: {}
 
   argparse@2.0.1: {}
@@ -3069,8 +3055,6 @@ snapshots:
       - supports-color
 
   baseline-browser-mapping@2.11.44: {}
-
-  bcp47@1.1.2: {}
 
   browserslist@4.29.6:
     dependencies:

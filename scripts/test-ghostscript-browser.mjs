@@ -9,7 +9,7 @@ const origin = new URL(process.argv[2] ?? "http://127.0.0.1:8791");
 if (!["127.0.0.1", "localhost", "[::1]"].includes(origin.hostname)) {
   throw new Error("Browser regression checks must use a local server");
 }
-const response = await fetch(new URL("/optimize", origin));
+const response = await fetch(new URL("/en/optimize", origin));
 assert.ok(response.ok, "Start the local app before running browser checks");
 const directory = mkdtempSync(join(tmpdir(), "pdf-optimizer-regression-"));
 execFileSync(
@@ -111,7 +111,7 @@ async function verifyPdf(name, level, path) {
 
 try {
   browser("set", "viewport", "1440", "900");
-  browser("open", new URL("/optimize", origin).href);
+  browser("open", new URL("/en/optimize", origin).href);
   // This page has no polling. Let the initial dev modules finish before upload.
   browser("wait", "--load", "networkidle");
   browser(

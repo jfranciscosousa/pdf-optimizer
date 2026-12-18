@@ -1,28 +1,20 @@
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { Globe, Moon, Sun } from "lucide-react";
+import { useSyncExternalStore } from "react";
 import { useLocale } from "~/hooks/use-locale";
 import { usePreferences } from "~/hooks/use-preferences";
 import { localeLabels, localeList, type Locale } from "~/lib/locales";
-import { Route } from "~/routes/__root";
+import { currentTheme, subscribeTheme } from "~/lib/preferences";
 import { cn } from "~/lib/utils";
-
-function useResolvedTheme() {
-  const serverTheme = Route.useLoaderData()?.theme;
-  if (serverTheme) return serverTheme;
-  if (typeof window !== "undefined") {
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-  }
-  return "light";
-}
 
 export function PreferencesControl() {
   const { language, t } = useLocale();
   const save = usePreferences();
-  const resolvedTheme = useResolvedTheme();
-  const ThemeIcon = resolvedTheme === "dark" ? Sun : Moon;
-
+  const resolvedTheme = useSyncExternalStore(
+    subscribeTheme,
+    currentTheme,
+    () => "light" as const,
+  );
   return (
     <div className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-end p-4">
       <div className="pointer-events-auto inline-flex items-center gap-1 rounded-full border border-hairline bg-paper/70 p-1 backdrop-blur-sm">
@@ -36,7 +28,8 @@ export function PreferencesControl() {
           title={t.common.toggleTheme}
           className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-graphite transition-colors hover:text-ink focus-visible:text-ink focus-visible:ring-2 focus-visible:ring-stamp focus-visible:outline-none"
         >
-          <ThemeIcon className="size-4" aria-hidden="true" />
+          <Moon className="size-4 dark:hidden" aria-hidden="true" />
+          <Sun className="hidden size-4 dark:block" aria-hidden="true" />
         </button>
 
         <MenuPrimitive.Root>

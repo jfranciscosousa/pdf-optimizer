@@ -1,5 +1,10 @@
 /// <reference types="vite/client" />
-import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
+import {
+  HeadContent,
+  Scripts,
+  createRootRoute,
+  useRouterState,
+} from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import * as React from "react";
 import { AnimatedBackground } from "~/components/animated-background";
@@ -7,8 +12,7 @@ import { ErrorComponent } from "~/components/error-component";
 import { NotFoundComponent } from "~/components/not-found-component";
 import { PreferencesControl } from "~/components/preferences-control";
 import { UniversalFooter } from "~/components/universal-footer";
-import loadLanguage from "~/server/load-language";
-import loadTheme from "~/server/load-theme";
+import { BOOTSTRAP_SCRIPT, localeFromPathname } from "~/lib/preferences";
 import appCss from "~/styles/app.css?url";
 
 export const Route = createRootRoute({
@@ -54,22 +58,19 @@ export const Route = createRootRoute({
     ],
   }),
   shellComponent: RootDocument,
-  loader: async () => ({
-    language: await loadLanguage(),
-    theme: await loadTheme(),
-  }),
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
-  const { language, theme } = Route.useLoaderData();
-  const themeClass =
-    theme === "dark" ? "dark" : theme === "light" ? "light" : undefined;
+  const language = useRouterState({
+    select: (state) => localeFromPathname(state.location.pathname),
+  });
 
   return (
-    <html lang={language} className={themeClass}>
+    <html lang={language} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: BOOTSTRAP_SCRIPT }} />
         <HeadContent />
       </head>
       <body>

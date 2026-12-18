@@ -4,14 +4,15 @@ import { GitHubIcon } from "~/components/icons/github";
 import { useLocale } from "~/hooks/use-locale";
 
 export function UniversalFooter() {
-  const { t } = useLocale();
+  const { language, t } = useLocale();
 
   return (
     <footer className="mt-16 pb-10">
       <div className="container mx-auto max-w-5xl px-6">
         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-hairline pt-6 text-sm text-graphite">
           <Link
-            to="/privacy"
+            to="/$locale/privacy"
+            params={{ locale: language }}
             className="font-medium transition-colors hover:text-ink"
           >
             {t.common.privacyPolicy}
@@ -20,7 +21,8 @@ export function UniversalFooter() {
             ·
           </span>
           <Link
-            to="/license"
+            to="/$locale/license"
+            params={{ locale: language }}
             className="font-medium transition-colors hover:text-ink"
           >
             {t.common.license}

@@ -10,15 +10,27 @@
 
 import { Route as rootRouteImport } from "./routes/__root";
 import { Route as IndexRouteImport } from "./routes/index";
+import { Route as LocaleRouteImport } from "./routes/$locale";
 import { Route as LicenseRouteImport } from "./routes/license";
 import { Route as MergeRouteImport } from "./routes/merge";
 import { Route as OptimizeRouteImport } from "./routes/optimize";
 import { Route as PrivacyRouteImport } from "./routes/privacy";
 import { Route as SplitRouteImport } from "./routes/split";
+import { Route as LocaleIndexRouteImport } from "./routes/$locale/index";
+import { Route as LocaleLicenseRouteImport } from "./routes/$locale/license";
+import { Route as LocaleMergeRouteImport } from "./routes/$locale/merge";
+import { Route as LocaleOptimizeRouteImport } from "./routes/$locale/optimize";
+import { Route as LocalePrivacyRouteImport } from "./routes/$locale/privacy";
+import { Route as LocaleSplitRouteImport } from "./routes/$locale/split";
 
 const IndexRoute = IndexRouteImport.update({
   id: "/",
   path: "/",
+  getParentRoute: () => rootRouteImport,
+} as any);
+const LocaleRoute = LocaleRouteImport.update({
+  id: "/$locale",
+  path: "/$locale",
   getParentRoute: () => rootRouteImport,
 } as any);
 const LicenseRoute = LicenseRouteImport.update({
@@ -46,14 +58,51 @@ const SplitRoute = SplitRouteImport.update({
   path: "/split",
   getParentRoute: () => rootRouteImport,
 } as any);
+const LocaleIndexRoute = LocaleIndexRouteImport.update({
+  id: "/",
+  path: "/",
+  getParentRoute: () => LocaleRoute,
+} as any);
+const LocaleLicenseRoute = LocaleLicenseRouteImport.update({
+  id: "/license",
+  path: "/license",
+  getParentRoute: () => LocaleRoute,
+} as any);
+const LocaleMergeRoute = LocaleMergeRouteImport.update({
+  id: "/merge",
+  path: "/merge",
+  getParentRoute: () => LocaleRoute,
+} as any);
+const LocaleOptimizeRoute = LocaleOptimizeRouteImport.update({
+  id: "/optimize",
+  path: "/optimize",
+  getParentRoute: () => LocaleRoute,
+} as any);
+const LocalePrivacyRoute = LocalePrivacyRouteImport.update({
+  id: "/privacy",
+  path: "/privacy",
+  getParentRoute: () => LocaleRoute,
+} as any);
+const LocaleSplitRoute = LocaleSplitRouteImport.update({
+  id: "/split",
+  path: "/split",
+  getParentRoute: () => LocaleRoute,
+} as any);
 
 export interface FileRoutesByFullPath {
   "/": typeof IndexRoute;
+  "/$locale": typeof LocaleRouteWithChildren;
   "/license": typeof LicenseRoute;
   "/merge": typeof MergeRoute;
   "/optimize": typeof OptimizeRoute;
   "/privacy": typeof PrivacyRoute;
   "/split": typeof SplitRoute;
+  "/$locale/license": typeof LocaleLicenseRoute;
+  "/$locale/merge": typeof LocaleMergeRoute;
+  "/$locale/optimize": typeof LocaleOptimizeRoute;
+  "/$locale/privacy": typeof LocalePrivacyRoute;
+  "/$locale/split": typeof LocaleSplitRoute;
+  "/$locale/": typeof LocaleIndexRoute;
 }
 export interface FileRoutesByTo {
   "/": typeof IndexRoute;
@@ -62,33 +111,79 @@ export interface FileRoutesByTo {
   "/optimize": typeof OptimizeRoute;
   "/privacy": typeof PrivacyRoute;
   "/split": typeof SplitRoute;
+  "/$locale/license": typeof LocaleLicenseRoute;
+  "/$locale/merge": typeof LocaleMergeRoute;
+  "/$locale/optimize": typeof LocaleOptimizeRoute;
+  "/$locale/privacy": typeof LocalePrivacyRoute;
+  "/$locale/split": typeof LocaleSplitRoute;
+  "/$locale": typeof LocaleIndexRoute;
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   "/": typeof IndexRoute;
+  "/$locale": typeof LocaleRouteWithChildren;
   "/license": typeof LicenseRoute;
   "/merge": typeof MergeRoute;
   "/optimize": typeof OptimizeRoute;
   "/privacy": typeof PrivacyRoute;
   "/split": typeof SplitRoute;
+  "/$locale/license": typeof LocaleLicenseRoute;
+  "/$locale/merge": typeof LocaleMergeRoute;
+  "/$locale/optimize": typeof LocaleOptimizeRoute;
+  "/$locale/privacy": typeof LocalePrivacyRoute;
+  "/$locale/split": typeof LocaleSplitRoute;
+  "/$locale/": typeof LocaleIndexRoute;
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths: "/" | "/license" | "/merge" | "/optimize" | "/privacy" | "/split";
+  fullPaths:
+    | "/"
+    | "/$locale"
+    | "/license"
+    | "/merge"
+    | "/optimize"
+    | "/privacy"
+    | "/split"
+    | "/$locale/license"
+    | "/$locale/merge"
+    | "/$locale/optimize"
+    | "/$locale/privacy"
+    | "/$locale/split"
+    | "/$locale/";
   fileRoutesByTo: FileRoutesByTo;
-  to: "/" | "/license" | "/merge" | "/optimize" | "/privacy" | "/split";
-  id:
-    | "__root__"
+  to:
     | "/"
     | "/license"
     | "/merge"
     | "/optimize"
     | "/privacy"
-    | "/split";
+    | "/split"
+    | "/$locale/license"
+    | "/$locale/merge"
+    | "/$locale/optimize"
+    | "/$locale/privacy"
+    | "/$locale/split"
+    | "/$locale";
+  id:
+    | "__root__"
+    | "/"
+    | "/$locale"
+    | "/license"
+    | "/merge"
+    | "/optimize"
+    | "/privacy"
+    | "/split"
+    | "/$locale/license"
+    | "/$locale/merge"
+    | "/$locale/optimize"
+    | "/$locale/privacy"
+    | "/$locale/split"
+    | "/$locale/";
   fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute;
+  LocaleRoute: typeof LocaleRouteWithChildren;
   LicenseRoute: typeof LicenseRoute;
   MergeRoute: typeof MergeRoute;
   OptimizeRoute: typeof OptimizeRoute;
@@ -103,6 +198,13 @@ declare module "@tanstack/react-router" {
       path: "/";
       fullPath: "/";
       preLoaderRoute: typeof IndexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/$locale": {
+      id: "/$locale";
+      path: "/$locale";
+      fullPath: "/$locale";
+      preLoaderRoute: typeof LocaleRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     "/license": {
@@ -140,11 +242,75 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof SplitRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    "/$locale/": {
+      id: "/$locale/";
+      path: "/";
+      fullPath: "/$locale/";
+      preLoaderRoute: typeof LocaleIndexRouteImport;
+      parentRoute: typeof LocaleRoute;
+    };
+    "/$locale/license": {
+      id: "/$locale/license";
+      path: "/license";
+      fullPath: "/$locale/license";
+      preLoaderRoute: typeof LocaleLicenseRouteImport;
+      parentRoute: typeof LocaleRoute;
+    };
+    "/$locale/merge": {
+      id: "/$locale/merge";
+      path: "/merge";
+      fullPath: "/$locale/merge";
+      preLoaderRoute: typeof LocaleMergeRouteImport;
+      parentRoute: typeof LocaleRoute;
+    };
+    "/$locale/optimize": {
+      id: "/$locale/optimize";
+      path: "/optimize";
+      fullPath: "/$locale/optimize";
+      preLoaderRoute: typeof LocaleOptimizeRouteImport;
+      parentRoute: typeof LocaleRoute;
+    };
+    "/$locale/privacy": {
+      id: "/$locale/privacy";
+      path: "/privacy";
+      fullPath: "/$locale/privacy";
+      preLoaderRoute: typeof LocalePrivacyRouteImport;
+      parentRoute: typeof LocaleRoute;
+    };
+    "/$locale/split": {
+      id: "/$locale/split";
+      path: "/split";
+      fullPath: "/$locale/split";
+      preLoaderRoute: typeof LocaleSplitRouteImport;
+      parentRoute: typeof LocaleRoute;
+    };
   }
 }
 
+interface LocaleRouteChildren {
+  LocaleLicenseRoute: typeof LocaleLicenseRoute;
+  LocaleMergeRoute: typeof LocaleMergeRoute;
+  LocaleOptimizeRoute: typeof LocaleOptimizeRoute;
+  LocalePrivacyRoute: typeof LocalePrivacyRoute;
+  LocaleSplitRoute: typeof LocaleSplitRoute;
+  LocaleIndexRoute: typeof LocaleIndexRoute;
+}
+
+const LocaleRouteChildren: LocaleRouteChildren = {
+  LocaleLicenseRoute: LocaleLicenseRoute,
+  LocaleMergeRoute: LocaleMergeRoute,
+  LocaleOptimizeRoute: LocaleOptimizeRoute,
+  LocalePrivacyRoute: LocalePrivacyRoute,
+  LocaleSplitRoute: LocaleSplitRoute,
+  LocaleIndexRoute: LocaleIndexRoute,
+};
+
+const LocaleRouteWithChildren =
+  LocaleRoute._addFileChildren(LocaleRouteChildren);
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LocaleRoute: LocaleRouteWithChildren,
   LicenseRoute: LicenseRoute,
   MergeRoute: MergeRoute,
   OptimizeRoute: OptimizeRoute,
