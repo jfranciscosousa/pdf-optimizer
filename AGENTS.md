@@ -108,3 +108,7 @@ pnpm build
 ## Runtime and dependency maintenance
 
 [Runtime and dependency maintenance guide](MAINTENANCE.md)
+
+## TypeScript checks
+
+Always run `tsrs` with `--fast`. The package scripts already do this. If you run `tsrs` directly, add `--fast`. If a result looks wrong, compare with `--fast false`.
