@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "vite build && tsrs --noEmit",
+    "build": "vite build && tsrs --fast --noEmit",
     "dev": "vite dev",
     "test": "node --test tests/*.test.mjs",
     "test:browser": "node scripts/test-ghostscript-browser.mjs",
