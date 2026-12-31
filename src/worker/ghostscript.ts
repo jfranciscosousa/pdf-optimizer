@@ -71,20 +71,15 @@ export function buildGhostscriptArgs(level: OptimizationLevel): string[] {
 }
 
 export async function runGhostscript(
-  runtime: GhostscriptRuntime,
+  runtime: Pick<GhostscriptRuntime, "exec">,
   input: Uint8Array,
   level: OptimizationLevel,
 ): Promise<Uint8Array<ArrayBuffer>> {
-  // The package creates and terminates one isolated worker for each command.
   const result = await runtime.exec(buildGhostscriptArgs(level), {
     files: [{ name: INPUT_PATH, data: input }],
     outputs: [OUTPUT_PATH],
     timeoutMs: 120_000,
   });
-
-  if (result.exitCode !== 0) {
-    throw new Error(`Ghostscript exited with code ${result.exitCode}`);
-  }
 
   const output = result.files.find((file) => file.name === OUTPUT_PATH)?.data;
   if (!output || new TextDecoder().decode(output.subarray(0, 5)) !== "%PDF-") {

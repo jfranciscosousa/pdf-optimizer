@@ -11,7 +11,7 @@ A React-based web application for client-side PDF tools: optimize (compress via 
 - **Styling**: Tailwind CSS v4
 - **UI Components**: Radix UI primitives with custom styling
 - **File Upload**: react-dropzone
-- **PDF Processing**: Ghostscript 10.08.0 via @wasm-zoo/ghostscript workers (optimize), pdf-lib worker (merge/split)
+- **PDF Processing**: Ghostscript 10.08.1 via @wasm-zoo/ghostscript workers (optimize), pdf-lib worker (merge/split)
 - **Build Tool**: Vite
 - **Package Manager**: pnpm (based on pnpm-lock.yaml)
 

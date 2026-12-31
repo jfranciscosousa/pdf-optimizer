@@ -168,7 +168,7 @@ try {
   browser("click", `@${portuguese[0]}`);
   browser("wait", "--text", "Optimizar");
   browser("open", new URL("/license", origin).href);
-  browser("wait", "--text", "Motor de PDF Ghostscript 10.08.0");
+  browser("wait", "--text", "Motor de PDF Ghostscript 10.08.1");
   console.log("Portuguese license page: engine version and notices shown");
 
   for (const file of [
