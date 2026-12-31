@@ -96,7 +96,7 @@ function LicensePage() {
                 </a>
               </li>
               <li>
-                <a href="https://github.com/ttomohisa/wasm-zoo/releases/download/ghostscript-v0.7.2/ghostscript-sources-10.08.0-zoo-0.7.2.tar.gz">
+                <a href="https://github.com/ttomohisa/wasm-zoo/releases/download/ghostscript-v1.0.0/ghostscript-sources-10.08.1-zoo-1.0.0.tar.gz">
                   {t.license.ghostscriptSource}
                 </a>
               </li>

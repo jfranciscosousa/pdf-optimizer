@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { GhostscriptExitError } from "@wasm-zoo/ghostscript";
 import { optimizePdf } from "../src/worker/pdf-optimizer-worker.ts";
 import { ghostscriptNotices } from "../scripts/ghostscript-assets.ts";
 import {
@@ -25,7 +26,7 @@ test("verifies engine hashes and includes redistributable license notices", () =
   assert.match(notices, /LICENSE.wasm-zoo.txt/);
   assert.match(notices, /THIRD-PARTY-LICENSES/);
   const manifest = JSON.parse(files.get("/licenses/ghostscript/manifest.json"));
-  assert.equal(manifest.upstream.version, "10.08.0");
+  assert.equal(manifest.upstream.version, "10.08.1");
   assert.equal(manifest.runtime.threads, false);
   assert.equal(manifest.runtime.sharedArrayBuffer, false);
 });
@@ -80,20 +81,21 @@ test("passes input bytes to an isolated command with a finite timeout", async ()
   assert.equal(await runGhostscript(runtime, input, "medium"), output);
 });
 
-test("rejects a nonzero exit even if partial output exists", async () => {
+test("propagates a nonzero exit even if partial output exists", async () => {
+  const error = new GhostscriptExitError("Ghostscript exited with code 1", {
+    exitCode: 1,
+    stdout: "",
+    stderr: "",
+    files: [{ name: "/output.pdf", data: new TextEncoder().encode("%PDF-") }],
+  });
   const runtime = {
     async exec() {
-      return {
-        exitCode: 1,
-        files: [
-          { name: "/output.pdf", data: new TextEncoder().encode("%PDF-") },
-        ],
-      };
+      throw error;
     },
   };
   await assert.rejects(
     runGhostscript(runtime, new Uint8Array(), "light"),
-    /code 1/,
+    error,
   );
 });
 
