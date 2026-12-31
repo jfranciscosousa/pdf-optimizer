@@ -2,8 +2,8 @@
 
 ## Distribution
 
-PDF compression uses Ghostscript **10.08.0**, packaged as
-`@wasm-zoo/ghostscript@0.7.2`. This replaces the unversioned vendored loader and
+PDF compression uses Ghostscript **10.08.1**, packaged as
+`@wasm-zoo/ghostscript@1.0.0`. This replaces the unversioned vendored loader and
 WASM binary. The old binary contains Ghostscript 9.26 resource paths; its exact
 build source was not recorded.
 
@@ -12,11 +12,12 @@ Use the published package rather than maintaining a separate compiler fork.
 integrity. Vite emits the loader and WASM with content-hashed URLs on the app's
 own origin. No CDN or server-side PDF processing is required.
 
-The package starts a fresh classic Web Worker for each command and terminates it
-on success, failure, or timeout. The app reuses the downloaded WASM bytes, not a
-running Ghostscript instance. Commands use `-dSAFER`, `-dPDFSTOPONERROR`, fixed virtual filenames, and
-a two-minute execution timeout. The app limits concurrent commands to two because
-each instance starts with 128 MiB of memory. No SharedArrayBuffer is required.
+The package runs commands in Web Workers. Files do not persist between commands.
+The package rejects nonzero exits, even when it collects partial output.
+Commands use `-dSAFER`, `-dPDFSTOPONERROR`, fixed virtual filenames, and a
+two-minute execution timeout. The app limits concurrent commands to two to limit
+memory use. Each WASM instance starts with 20 MiB of memory and can grow. No
+SharedArrayBuffer is required. This package build does not include Tesseract OCR.
 
 The three compression profiles retain their resolution, downsampling, and JPEG
 quality settings. Image codecs use each Ghostscript preset's defaults rather than
@@ -25,19 +26,19 @@ A small or already compressed PDF can become larger.
 
 ## Source and build pins
 
-- [Published package and build source](https://github.com/ttomohisa/wasm-zoo/tree/b557dd168027b795bee72648c5596a751e059448)
-- [Pinned Ghostscript build recipe](https://github.com/ttomohisa/wasm-zoo/tree/b557dd168027b795bee72648c5596a751e059448/builders/ghostscript)
-- [Source archive with build recipe](https://github.com/ttomohisa/wasm-zoo/releases/download/ghostscript-v0.7.2/ghostscript-sources-10.08.0-zoo-0.7.2.tar.gz)
-- [Official Ghostscript source archive](https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10080/ghostscript-10.08.0.tar.xz)
+- [Published package and build source](https://github.com/ttomohisa/wasm-zoo/tree/91195d3128e388ab3c5bf6bfee799beec44c47b8)
+- [Pinned Ghostscript build recipe](https://github.com/ttomohisa/wasm-zoo/tree/91195d3128e388ab3c5bf6bfee799beec44c47b8/builders/ghostscript)
+- [Source archive with build recipe](https://github.com/ttomohisa/wasm-zoo/releases/download/ghostscript-v1.0.0/ghostscript-sources-10.08.1-zoo-1.0.0.tar.gz)
+- [Official Ghostscript source archive](https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10081/ghostscript-10.08.1.tar.xz)
 
 | Item                    | Pin                                                                |
 | ----------------------- | ------------------------------------------------------------------ |
-| Ghostscript             | 10.08.0                                                            |
-| WASM Zoo builder        | 0.7.2, commit `b557dd168027b795bee72648c5596a751e059448`           |
+| Ghostscript             | 10.08.1                                                            |
+| WASM Zoo builder        | 1.0.0, commit `91195d3128e388ab3c5bf6bfee799beec44c47b8`           |
 | Emscripten              | 6.0.7, commit `4483d70a78098ed5d860dff2dc21f3025b2da2ee`           |
-| Official source SHA-256 | `c20492bc8ebb96c87fa2e52a0926e1cda8cde95d66145e018ac713fed5da38cf` |
-| Loader SHA-256          | `34855213c0cf34288c193868fea847de7fd419719d8f7343083d261bf82d94ba` |
-| WASM SHA-256            | `13615a78029576ca8ebfebe1801a91441ee0485d944c89a8b16d409b649a214e` |
+| Official source SHA-256 | `d0fd005b1c4bdefdc7f4810c944854475579cd0d64dfdb4aca45203d8744eca8` |
+| Loader SHA-256          | `d1dda9bceaa02c29863aaef6978a8c346d78cfb63f4b62238ce96e84bc52832b` |
+| WASM SHA-256            | `d946882927d33ce59e637f058417eeb05f3b65fc108d74137851a7c2d05fe910` |
 
 `scripts/ghostscript-assets.ts` checks the runtime files against the package's
 manifest before serving or building. It also publishes the license notices,
@@ -45,13 +46,11 @@ manifest, build information, provenance metadata, and SBOM under
 `/licenses/ghostscript/`. These files come from the installed package. They are
 not generated into the source checkout.
 
-The upstream manifest records a `gs10.08.0` source ref that was not exposed by
-`git ls-remote` during this update. Use the official release archive and its
-SHA-256 as the source identity, not that ref. The build recipe downloads and
-checks that archive.
+The Ghostscript release asset digest matches the source archive SHA-256 in the
+package manifest. The build recipe downloads and checks that archive.
 
-The registry signature and npm provenance attestation for version 0.7.2 were
-verified with `npm audit signatures` in a separate temporary directory. This
+`npm audit signatures` verified the registry signature and npm provenance
+attestation for package version 1.0.0 in a separate temporary directory. This
 verifies the publisher/build link, not the safety of all upstream code.
 
 ## Update procedure
@@ -85,7 +84,7 @@ pnpm install --frozen-lockfile
 pnpm test
 pnpm run format:check
 pnpm lint
-pnpm exec tsc --noEmit
+pnpm exec tsrs --fast --noEmit
 pnpm build
 
 # Generate synthetic fixtures outside the checkout.
@@ -121,27 +120,6 @@ runtime and do not execute WASM. Browser checks execute the real WASM engine.
 Synthetic fixtures do not cover every PDF feature. Forms, signatures, PDF/A,
 accessibility tags, encrypted files, unusual fonts, and very large PDFs need
 separate regression coverage. Compression can rewrite or remove such features.
-
-## Verification for this update
-
-- Frozen pnpm installation, 12 unit tests, formatting, lint, typecheck, and build passed.
-- The browser regression script passed against both Vite development mode and the
-  built app in the local Cloudflare Workers runtime.
-- Two PDFs ran concurrently at each compression level. Text and scan outputs parsed
-  successfully and retained their page counts and effective page sizes, including
-  a rotated page. Text outputs retained font resources. Medium and heavy scan
-  outputs reduced image dimensions; light kept the original image dimensions.
-- A malformed PDF showed an error without a download. A subsequent valid request
-  succeeded. The test exposed Ghostscript's default repair-to-blank behavior;
-  `-dPDFSTOPONERROR` now stops that case.
-- The real browser engine reported version 10.08.0 through `--version`.
-- The Portuguese license page and all five generated notice/metadata assets passed.
-- npm verified one registry signature and one provenance attestation.
-- Build warnings remain for a large client chunk and a CSS sourcemap. The old
-  Ghostscript Node-module browser-externalization warnings no longer occur.
-
-These checks do not establish complete visual fidelity or feature preservation.
-No production deployment, push, or PR occurred.
 
 ## Licensing
 
